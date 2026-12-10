@@ -23,10 +23,13 @@ public class Sesion implements Runnable{
 		
 	}
 
-
+public String nombre ;
 
 	@Override
 	public void run() {
+System.out.println("Sesion iniciada para: " + nombre);
+
+
 		while(true)
 		{
 		try {

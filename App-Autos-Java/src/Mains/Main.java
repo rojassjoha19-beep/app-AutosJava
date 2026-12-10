@@ -3,8 +3,7 @@ import Builder.BuilderSesion;
 import Comunicadores.ComunicadorConsola;
 import Contenedores.ContenedorAutos;
 import Controladores.AutoControlador;
-import Controladores.ControllerLocator;
-import Interfaces.Comunicador;
+import Factory.ControladorFactory;
 import Parser.MensajeParser;
 import Sesiones.Sesion;
 
@@ -12,25 +11,21 @@ public class Main {
 
     public static void main(String[] args) {
     	
-    	//builder app
-    	
-    	//builder services
+		//builder services
     	
     	//builder.build; sesion.run();
-    	 ControllerLocator locator = new ControllerLocator();
-    	  
+    	 
          ContenedorAutos contenedor = new ContenedorAutos();
+		ControladorFactory factory = new ControladorFactory(() -> new AutoControlador(contenedor));
 
-    	 AutoControlador controladorA = new AutoControlador(contenedor);
-         locator.registrar("auto", controladorA);
-       
-         
+		 //builder app
+    	
          
     	 Sesion sesionInicial = new BuilderSesion()
-    			 .setComunicador(new ComunicadorConsola())
-    			 .setParser(new MensajeParser())
-    			 .setLocator(locator)
-    			 .build();
+        .setComunicador(new ComunicadorConsola())
+        .setParser(new MensajeParser())
+        .setFactory(factory)
+        .build();
     		
     	 
     	// StringBuilder sb = new StringBuilder();
