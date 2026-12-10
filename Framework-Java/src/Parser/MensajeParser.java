@@ -4,6 +4,7 @@ public class MensajeParser {
 
 	//recurso//accion//parametros
 	// recurso=modelo!accion=metodo!parametro=x/parametro2= x/parametro3=x
+	//ejemplo: recurso=auto!accion=alta!parametros=154fgd/parametros=120
 	
 	public Mensaje parse(String mensaje) {
 	
