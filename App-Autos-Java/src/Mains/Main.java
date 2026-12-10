@@ -1,25 +1,19 @@
 package Mains;
 
-import Comunicadores.ComunicadorConsola;
+import App.JavaApp;	
 import Contenedores.ContenedorAutos;
 import Controladores.AutoControlador;
-import Controladores.ControllerLocator;
-import Parser.MensajeParser;
-import Sesiones.Sesion;
 
 public class Main {
-
     public static void main(String[] args) {
         ContenedorAutos contenedor = new ContenedorAutos();
-        AutoControlador controladorA = new AutoControlador(contenedor);
 
-        ControllerLocator locator = new ControllerLocator();
-        locator.registrar("auto", controladorA);
+        JavaApp app = new JavaApp.Builder()
+                .agregarControlador("auto", new AutoControlador(contenedor))
+                .usarConsola() // Cambiando esto a .usarConsola() corre por consola local
+                .conPuerto(8080)
+                .build();
 
-        MensajeParser mensaje = new MensajeParser();
-        ComunicadorConsola comunicador = new ComunicadorConsola();
-
-        Sesion sesionInicial = new Sesion(comunicador, locator, mensaje);
-        sesionInicial.run();
+        app.iniciar();
     }
 }
