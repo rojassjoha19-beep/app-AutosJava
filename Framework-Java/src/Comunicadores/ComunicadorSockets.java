@@ -9,20 +9,20 @@ import java.io.InputStreamReader;
 
 public class ComunicadorSockets implements Comunicador{
 
-	PrintWriter salida;
-	BufferedReader entrada;
-	Socket so;
+	private PrintWriter salida;
+	private BufferedReader entrada;
+	private Socket so;
 	 
     public ComunicadorSockets(Socket so)throws IOException {
 		this.so = so;
 		entrada = new BufferedReader(new InputStreamReader(so.getInputStream()));
 		salida= new PrintWriter(so.getOutputStream(), true);
 	}
-	
 	@Override
 	public void Envia(String mensaje) {
-		salida.print(mensaje);
+		salida.println(mensaje);
 	}
+	
 
 	@Override
 	public String Recibe() {
