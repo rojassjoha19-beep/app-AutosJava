@@ -10,10 +10,11 @@ public class Auto {
 		return nombreAlta;
 	}
 
-	public Auto(String patente, int velocidad) {
+	public Auto(String patente, int velocidad, String nombreAlta) {
 		super();
 		this.patente = patente;
 		this.velocidad = velocidad;
+		this.nombreAlta=nombreAlta;
 	}
 
 	public String getPatente() {

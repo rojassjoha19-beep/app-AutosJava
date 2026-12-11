@@ -26,46 +26,64 @@ public class Sesion implements Runnable{
 
 
 	
-	//public void run() {
-//System.out.println("Sesion iniciada para: " + nombre);
+	//
 
 	
-
+	//
 	@Override
 	public void run() {
-		
-		//contexto - nombre de usuario 
-		
+		//2 Bucles 
 		while(true)
 		{
-		try {
-			//para pruebas 
 		
-			System.out.println("Ingresar ruta: este formato recurso=auto!accion=alta!parametros=154fgd/parametros=120");
-			String mensajeIngresado = comunicador.Recibe();// solo lo lee
-			
-			Mensaje mensajeParseado = parser.parse(mensajeIngresado);//lo parsea
-			
-		    Controlador controlador = locator.obtener(mensajeParseado.getRecurso());
-		    if (controlador == null) {
-                comunicador.Envia("Error: recurso no encontrado -> " + mensajeParseado.getRecurso());
-            } else {
-                String respuesta = controlador.ProcesarMensaje(mensajeParseado);
-                comunicador.Envia(respuesta);
-                
-                //mensaje.getParametros[2]-> quien creo la sesion por ruta??
-                //preguntar por cierre de sesion 
-            }
-        } catch (Exception e) {
-            comunicador.Envia("Error: mensaje invalido (" + e.getMessage() + ")");
-        }
+		//ext para iniciar sesion
+		//contexto - nombre de usuario 
+		comunicador.Envia("Ingrese su nombre");
+
+		String nombre = comunicador.Recibe();// solo lo lee
+		
+		//if null return
+		contexto.setAtributo("nombre", nombre);
+		comunicador.Envia("Ingresar ruta: este formato recurso=auto!accion=alta!parametros=154fgd/parametros=120");
+
+		//ciclo por solicitud
+			while(true)
+			{
+			try {
+				
+				comunicador.Envia("Ingrese mensaje");
+				String mensajeIngresado = comunicador.Recibe();// solo lo lee
+				
+				//if null return
+				if (mensajeIngresado.equalsIgnoreCase("salir")) {
+					contexto.limpiarContexto();
+					comunicador.Envia("Sesion cerrada.");
+					break;
+				}
+				Mensaje mensajeParseado = parser.parse(mensajeIngresado);//lo parsea
+
+			    Controlador controlador = locator.obtener(mensajeParseado.getRecurso());
+			    if (controlador == null) {
+	                comunicador.Envia("Error: recurso no encontrado -> " + mensajeParseado.getRecurso());
+	            } else {
+	            	
+	                String respuesta = controlador.ProcesarMensaje(mensajeParseado, contexto );
+	                comunicador.Envia(respuesta);
+	            
+	            }  
+	           
+	           
+	            
+	        } catch (Exception e) {
+	            comunicador.Envia("Error: mensaje invalido (" + e.getMessage() + ")");
+	        }
+				
+			}
 			
 		
+					
+				
+			}
 		}
-	}
-	
-	
-	
-	
 	
 }
