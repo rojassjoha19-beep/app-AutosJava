@@ -7,24 +7,23 @@ import Parser.MensajeParser;
 
 
 public class Sesion implements Runnable{
-	//  private nombre de usuario de sesion 
-
+	//  datos de sesion- con diccionario 
+	private Contexto contexto;
 	private Comunicador comunicador ;
 	private ControllerLocator locator;
 	private MensajeParser parser;
 	
 	
 	
-	
+	//constr con dependencias entregadas por el BuilderSesion y se crea nuevo contexto por cada sesion
 	public Sesion(Comunicador comunicador,ControllerLocator locator, MensajeParser parser) {
 		super();
 		this.comunicador = comunicador;
 		this.locator = locator;
 		this.parser = parser;
-		
+		contexto = new Contexto();
 	}
 
-public String nombre ;
 
 	
 	//public void run() {
