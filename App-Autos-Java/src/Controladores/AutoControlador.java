@@ -3,7 +3,7 @@ package Controladores;
 import Contenedores.ContenedorAutos;
 import Modelos.Auto;
 import Parser.Mensaje;
-import Sesiones.DatosSesion;
+import Sesiones.Contexto;
 import validador.ValidadorInt;
 import validador.ValidadorString;
 
@@ -15,7 +15,7 @@ public class AutoControlador extends Controlador {
     }
 
     @Override
-    public String ProcesarMensaje(Mensaje mensajee, DatosSesion datosSesion) {
+    public String ProcesarMensaje(Mensaje mensajee, Contexto contexto) {
         switch (mensajee.getAccion()) {
             case "alta": {
                 String patente = ValidadorString.from(mensajee.getParametro("patente"))
@@ -32,7 +32,7 @@ public class AutoControlador extends Controlador {
                     return "Error: ya existe un auto con patente " + patente;
                 }
 
-                String cliente = datosSesion.getNombreCliente();
+                String cliente = contexto.getNombreCliente();
                 contenedor.AgregarAuto(new Auto(patente, velocidad, cliente));
                 return "Auto agregado por " + cliente + ": " + patente;
             }
@@ -49,14 +49,14 @@ public class AutoControlador extends Controlador {
 
                 boolean editado = contenedor.EditarVelocidadAuto(velocidadNueva, patenteEditar);
                 return editado
-                        ? "Auto editado por " + datosSesion.getNombreCliente()
+                        ? "Auto editado por " + contexto.getNombreCliente()
                         : "Error: auto no encontrado";
             }
             case "mostrar": {
                 return contenedor.ObtenerListado();
             }
             default:
-                return "Error: acción no reconocida (" + mensajee.getAccion() + ")";
+                return "Error: acción no reconocida";
         }
     }
 }

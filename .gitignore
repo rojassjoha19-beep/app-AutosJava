@@ -6,7 +6,5 @@ tmp/
 *.bak
 *.swp
 *~
-.classpath
-.project
 .settings/
 

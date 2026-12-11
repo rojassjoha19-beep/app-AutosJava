@@ -3,21 +3,25 @@ package App;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import Comunicadores.ComunicadorFactory;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+import Builder.BuilderSesion;
 import Controladores.Controlador;
-import Controladores.ControllerLocator;
+import Factory.ComunicadorFactory;
+import Factory.ControladorFactory;
 import Interfaces.Comunicador;
 import Parser.MensajeParser;
 import Sesiones.Sesion;
 
-public class JavaApp {
-    private final ControllerLocator locator;
+public class OchurusApp {
+    private final Map<String, ControladorFactory> factories;
     private final MensajeParser parser;
     private final boolean usarSockets;
     private final int puerto;
 
-    private JavaApp(Builder builder) {
-        this.locator = builder.locator;
+    private OchurusApp(Builder builder) {
+        this.factories = Map.copyOf(builder.factories);
         this.parser = builder.parser;
         this.usarSockets = builder.usarSockets;
         this.puerto = builder.puerto;
@@ -32,41 +36,52 @@ public class JavaApp {
     }
 
     private void iniciarModoConsola() {
-        System.out.println("[JavaApp] Iniciando en modo CONSOLA...");
+        System.out.println("[Ochurus] Iniciando en modo CONSOLA...");
         Comunicador comunicador = ComunicadorFactory.crearConsola();
         while (true) {
-            Sesion sesion = new Sesion(comunicador, locator, parser);
+            Sesion sesion = new BuilderSesion()
+                    .setComunicador(comunicador)
+                    .setParser(parser)
+                    .setFactories(factories)
+                    .build();
             sesion.run();
         }
     }
 
     private void iniciarServidorSockets() {
-        System.out.println("[JavaApp] Servidor escuchando en el puerto " + puerto + "...");
+        System.out.println("[Ochurus] Servidor escuchando en el puerto " + puerto + "...");
         try (ServerSocket server = new ServerSocket(puerto)) {
             while (true) {
                 Socket cliente = server.accept();
-                System.out.println("[JavaApp] Cliente conectado desde: " + cliente.getRemoteSocketAddress());
+                System.out.println("[Ochurus] Cliente conectado desde: " + cliente.getRemoteSocketAddress());
 
                 Comunicador comunicador = ComunicadorFactory.crearSocket(cliente);
-                Sesion sesion = new Sesion(comunicador, locator, parser);
+                Sesion sesion = new BuilderSesion()
+                        .setComunicador(comunicador)
+                        .setParser(parser)
+                        .setFactories(factories)
+                        .build();
 
-                Thread hiloSesion = new Thread(sesion);
-                hiloSesion.start();
+                new Thread(sesion).start();
             }
         } catch (IOException e) {
-            System.err.println("[JavaApp] Error en el servidor: " + e.getMessage());
+            System.err.println("[Ochurus] Error en el servidor: " + e.getMessage());
         }
     }
+    
+    
+    
+    
 
     // ==================== BUILDER + FLUENT API ====================
     public static class Builder {
-        private final ControllerLocator locator = new ControllerLocator();
+        private final Map<String, ControladorFactory> factories = new HashMap<>();
         private MensajeParser parser = new MensajeParser();
         private boolean usarSockets = false;
         private int puerto = 8080;
 
-        public Builder agregarControlador(String recurso, Controlador controlador) {
-            this.locator.registrar(recurso, controlador);
+        public Builder agregarControlador(String recurso, Supplier<Controlador> supplier) {
+            this.factories.put(recurso.trim().toLowerCase(), new ControladorFactory(supplier));
             return this;
         }
 
@@ -93,8 +108,8 @@ public class JavaApp {
             return this;
         }
 
-        public JavaApp build() {
-            return new JavaApp(this);
+        public OchurusApp build() {
+            return new OchurusApp(this);
         }
     }
 }

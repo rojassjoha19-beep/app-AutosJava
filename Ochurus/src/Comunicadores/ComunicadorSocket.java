@@ -22,7 +22,7 @@ public class ComunicadorSocket implements Comunicador, AutoCloseable {
     @Override
     public void Envia(String mensaje) {
         try {
-            // Convertimos el texto a bytes crudos y agregamos salto de línea (\r\n)
+            // Convertimos el texto a bytes crudos  	
             byte[] datos = (mensaje + "\r\n").getBytes(StandardCharsets.UTF_8);
             outputStream.write(datos);
             outputStream.flush();
@@ -40,7 +40,7 @@ public class ComunicadorSocket implements Comunicador, AutoCloseable {
             // Leemos byte por byte directamente del InputStream del socket
             while ((byteLeido = inputStream.read()) != -1) {
                 if (byteLeido == '\n') {
-                    break; // Fin del mensaje
+                    break; 
                 }
                 if (byteLeido != '\r') {
                     buffer.write(byteLeido);
