@@ -14,7 +14,6 @@ public class BuilderSesion {
 	
 	private Comunicador comunicador ;
 	private MensajeParser parser;
-	private ControladorFactory factory;
 	private Map<String, ControladorFactory> factories;
 
 	
@@ -37,13 +36,14 @@ public class BuilderSesion {
 public Sesion build() {
 	ControllerLocator locator = new ControllerLocator();
 
-	//for con map - usa keyset para devolver los pares
+	//for con map - usa keyset para devolcer las claves
 	//cada recurso se enlaza con la factory
 	for (String recurso : factories.keySet()) {
 		
 		//controlador es abstracta y la factory tiene metodo crear que revuelve 
 		//controlador por el supplier 
-		 Controlador controlador = factory.crear();
+		//usa factory del recurso de esa vuelta, crea y cada recurso registra su controlador
+		 Controlador controlador = factories.get(recurso).crear();
 		 //se registra cada recurso
 		 locator.registrar(recurso, controlador);
 	}

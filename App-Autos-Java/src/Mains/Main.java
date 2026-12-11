@@ -1,4 +1,5 @@
 package Mains;
+import Builder.BuilderApp;
 import Builder.BuilderSesion;
 import Comunicadores.ComunicadorConsola;
 import Contenedores.ContenedorAutos;
@@ -16,15 +17,22 @@ public class Main {
     	//builder.build; sesion.run();
     	 
          ContenedorAutos contenedor = new ContenedorAutos();
-		ControladorFactory factory = new ControladorFactory(() -> new AutoControlador(contenedor));
+		//ControladorFactory factory = new ControladorFactory(() -> new AutoControlador(contenedor));
 
-		 //builder app
-    	
+		 //objeto Builderapp que va a guardar el registro de recursos y factories.
+   
+    	BuilderApp builderApp = new BuilderApp()
+    			//"auto" nombre recurso. en mensaje es recurso=auto y clave con la que se guarda la factory en el Map.
+    			//() -> new AutoControlador(contenedor): la lambda, que es el Supplier.
+    			//Indica cómo crear un AutoControlador,
+    			//pero no lo crea en ese momento. contenedor es la variable que creaste en el paso 1.
+    			.controlador("auto", () -> new AutoControlador(contenedor));
          
+    	//si hay mas se encadenan aca
     	 Sesion sesionInicial = new BuilderSesion()
         .setComunicador(new ComunicadorConsola())
         .setParser(new MensajeParser())
-        .setFactory(factory)
+        .setFactories(builderApp.getFactories())
         .build();
     		
     	 
