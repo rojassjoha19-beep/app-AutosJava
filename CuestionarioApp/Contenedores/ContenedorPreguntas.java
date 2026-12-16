@@ -88,7 +88,7 @@ public class ContenedorPreguntas {
 
    			// Si hay alguna, elige una al azar. Si no hay, esa categoría queda sin pregunta
    			if (!deLaCategoria.isEmpty()) {
-   				seleccion.add(deLaCategoria.get(random.nextInt(deLaCategoria.size())));
+   				seleccion.add(deLaCateoria.get(random.nextInt(deLaCategoria.size())));
    			}
    		}
 
@@ -110,3 +110,4 @@ public class ContenedorPreguntas {
 
 }
 
+g

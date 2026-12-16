@@ -7,8 +7,11 @@ import Builder.BuilderServiceLocator;
 import Builder.BuilderSesion;
 import Comunicadores.ComunicadorConsola;
 import Contenedores.ContenedorPreguntas;
+import Contenedores.ContenedorAutos;
 import Contenedores.ContenedorHistorial;
 import Controladores.ControllerLocator;
+import Controladores.AutoControlador;
+import Controladores.ControladorPreguntas;
 import Controladores.ControladorReportes;
 import Interfaces.Comunicador;
 import Parser.MensajeParser;
@@ -27,7 +30,17 @@ public class Main {
     			.agregar("preguntas",   new ContenedorPreguntas())
     			//agregar contenedor de reportes
     			.build();
-    	
+ // App: por ahora solo el controlador de reportes (los de juego y preguntas se agregan despues)
+
+			OchurusApp app = new BuilderApp()
+			.controlador("reporte", () -> new ControladorReportes(sl))
+       		 .controlador("preguntas",() -> new ControladorPreguntas(sl))
+       		 .setParser(new MensajeParser())
+			 .usarConsola()
+			 .build();                              // cadena 2 termina acá
+
+			
+ 		
     	
     	//preguntas de prueba
     	String [] pregInco = {"2022","2020", "2019"};
@@ -46,7 +59,11 @@ public class Main {
 //			llama a super(sl);
 //			pide el contenedor con getServiceLocator().obtener("preguntas");
 //			lo castea a ContenedorPreguntas y lo guarda en un atributo propio.
-//		Resumen del recorrido
+//		
+
+         
+
+//Resumen del recorrido
 //		MainCuestionario crea ContenedorPreguntas → lo registra en el Service Locator con la clave "preguntas" → cada controlador, al crearse,
 //		lo pide con esa clave → todos trabajan sobre el mismo contenedor
 //    	//builder app
@@ -68,12 +85,7 @@ public class Main {
 //    			 .setLocator(locator)
 //    			 .build();
 //    		
-    	// App: por ahora solo el controlador de reportes (los de juego y preguntas se agregan despues)
- 		OchurusApp app = new BuilderApp()
- 				.controlador("reporte", () -> new ControladorReportes(sl))
- 				.setParser(new MensajeParser())
- 				.usarConsola()
- 				.build();
+    	
     	// StringBuilder sb = new StringBuilder();
     	 
     	// sb.append("ho");
