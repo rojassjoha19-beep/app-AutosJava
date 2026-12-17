@@ -1,10 +1,15 @@
-
 .metadata/
 bin/
 tmp/
+*.class
 *.tmp
 *.bak
 *.swp
 *~
+.classpath
+.project
 .settings/
 
+obj/
+.vs/
+*.user

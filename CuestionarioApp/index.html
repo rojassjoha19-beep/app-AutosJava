@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preguntalos · Ochurus Web</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 24px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+    h1, h2 { margin: 0 0 12px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input, select { padding: 10px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 14px; }
+    button { padding: 10px 16px; border-radius: 8px; border: 0; background: #f59e0b; color: #0f172a; font-weight: 700; cursor: pointer; font-size: 14px; }
+    button:hover { background: #fbbf24; }
+    button.sec { background: #334155; color: #f8fafc; }
+    button.sec:hover { background: #475569; }
+    button.opt { width: 100%; text-align: left; background: #0f172a; color: #f8fafc; border: 1px solid #475569; margin-top: 8px; font-weight: 500; }
+    button.opt:hover { border-color: #f59e0b; background: #1e293b; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tabs button.active { background: #f59e0b; color: #0f172a; }
+    pre { background: #020617; border: 1px solid #334155; border-radius: 8px; padding: 14px; white-space: pre-wrap; font-family: monospace; font-size: 13px; color: #cbd5e1; margin: 12px 0 0; }
+    .hidden { display: none; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .muted { color: #94a3b8; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LOGIN -->
+    <div id="pantallaLogin" class="card">
+      <h1>Preguntalos · Framework Ochurus</h1>
+      <p class="muted">Ingresá tu nombre de jugador para iniciar una sesión en el servidor Java.</p>
+      <div class="row">
+        <input id="inputNombre" type="text" placeholder="Ej: Alexis" />
+        <button onclick="iniciarSesion()">Entrar</button>
+      </div>
+      <p id="errorLogin" class="muted" style="color:#fb7185;"></p>
+    </div>
+
+    <!-- APP PRINCIPAL -->
+    <div id="pantallaApp" class="hidden">
+      <div class="card row" style="justify-content: space-between;">
+        <div>
+          <strong>Jugador:</strong> <span id="lblJugador"></span>
+        </div>
+        <button class="sec" onclick="cerrarSesion()">Desconectar</button>
+      </div>
+
+      <div class="tabs">
+        <button id="tabBtnJugar" class="active" onclick="cambiarTab('jugar')">Jugar</button>
+        <button id="tabBtnAlta" class="sec" onclick="cambiarTab('alta')">Preguntas</button>
+        <button id="tabBtnReportes" class="sec" onclick="cambiarTab('reportes')">Reportes</button>
+      </div>
+
+      <!-- TAB JUGAR -->
+      <div id="tabJugar" class="card">
+        <h2>Partida</h2>
+        <div class="row" style="margin-bottom: 14px;">
+          <button onclick="iniciarPartida('clasico')">Iniciar Clásico (5 categorías)</button>
+          <button class="sec" onclick="iniciarPartida('examen')">Iniciar Examen (5 al azar)</button>
+          <button class="sec" onclick="enviarComando('recurso=juego!accion=terminar')">Terminar antes</button>
+        </div>
+        <div id="zonaPregunta"></div>
+        <pre id="salidaJuego">Elegí un modo para comenzar a jugar.</pre>
+      </div>
+
+      <!-- TAB PREGUNTAS -->
+      <div id="tabAlta" class="card hidden">
+        <h2>Cargar Nueva Pregunta</h2>
+        <div class="grid2" style="margin-bottom: 10px;">
+          <input id="pEnunciado" placeholder="Enunciado (ej: Planeta rojo)" />
+          <input id="pCorrecta" placeholder="Respuesta correcta (ej: Marte)" />
+          <input id="pInc1" placeholder="Incorrecta 1" />
+          <input id="pInc2" placeholder="Incorrecta 2" />
+          <input id="pInc3" placeholder="Incorrecta 3" />
+          <select id="pCategoria">
+            <option value="historia">historia</option>
+            <option value="ciencia">ciencia</option>
+            <option value="deporte">deporte</option>
+            <option value="geografia">geografia</option>
+            <option value="arte">arte</option>
+          </select>
+        </div>
+        <div class="row">
+          <button onclick="crearPregunta()">Guardar Pregunta</button>
+          <button class="sec" onclick="listarPreguntas()">Listar Todas</button>
+        </div>
+        <pre id="salidaPreguntas"></pre>
+      </div>
+
+      <!-- TAB REPORTES -->
+      <div id="tabReportes" class="card hidden">
+        <h2>Estadísticas y Ranking</h2>
+        <div class="row">
+          <button onclick="verReporte('partidas')">Mis Partidas</button>
+          <button onclick="verReporte('insignias')">Mis Insignias</button>
+          <button onclick="verReporte('preguntas')">Top 5 Mejores</button>
+          <button onclick="verReporte('peores')">Top 5 Peores</button>
+          <button onclick="verReporte('ranking')">Ranking Jugadores</button>
+        </div>
+        <pre id="salidaReportes"></pre>
+      </div>
+
+      <!-- VISOR DEL PROTOCOLO -->
+      <div class="card">
+        <div class="muted">Último comando enviado por protocolo al servidor Ochurus:</div>
+        <pre id="logProtocolo">-</pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = window.location.protocol === 'file:' ? 'http://localhost:8080' : '';
+    let sessionId = null;
+
+    async function iniciarSesion() {
+      const nombre = document.getElementById('inputNombre').value.trim();
+      const resp = await fetch(API + '/api/sesion', { method: 'POST', body: nombre });
+      const text = await resp.text();
+      if (!resp.ok) {
+        document.getElementById('errorLogin').textContent = text;
+        return;
+      }
+      sessionId = text;
+      document.getElementById('lblJugador').textContent = nombre;
+      document.getElementById('pantallaLogin').classList.add('hidden');
+      document.getElementById('pantallaApp').classList.remove('hidden');
+    }
+
+    async function enviarComando(comando) {
+      document.getElementById('logProtocolo').textContent = comando;
+      const resp = await fetch(API + '/api/mensaje', {
+        method: 'POST',
+        body: sessionId + '\n' + comando
+      });
+      return await resp.text();
+    }
+
+    async function iniciarPartida(modo) {
+      const res = await enviarComando('recurso=juego!accion=iniciar!modo=' + modo);
+      renderJuego(res);
+    }
+
+    async function responder(num) {
+      const res = await enviarComando('recurso=juego!accion=responder!respuesta=' + num);
+      renderJuego(res);
+    }
+
+    function renderJuego(texto) {
+      document.getElementById('salidaJuego').textContent = texto;
+      const zona = document.getElementById('zonaPregunta');
+      zona.innerHTML = '';
+
+      if (texto.includes('Juego terminado.')) return;
+
+      const lineas = texto.split('\n');
+      lineas.forEach(l => {
+        const match = l.match(/^([1-4])\)\s+(.+)$/);
+        if (match) {
+          const btn = document.createElement('button');
+          btn.className = 'opt';
+          btn.textContent = match[1] + ') ' + match[2];
+          btn.onclick = () => responder(match[1]);
+          zona.appendChild(btn);
+        }
+      });
+    }
+
+    async function crearPregunta() {
+      const cmd = `recurso=pregunta!accion=alta!enunciado=${val('pEnunciado')}/correcta=${val('pCorrecta')}/inc1=${val('pInc1')}/inc2=${val('pInc2')}/inc3=${val('pInc3')}/categoria=${val('pCategoria')}/dificultad=false`;
+      document.getElementById('salidaPreguntas').textContent = await enviarComando(cmd);
+    }
+
+    async function listarPreguntas() {
+      document.getElementById('salidaPreguntas').textContent = await enviarComando('recurso=pregunta!accion=listar');
+    }
+
+    async function verReporte(accion) {
+      document.getElementById('salidaReportes').textContent = await enviarComando('recurso=reporte!accion=' + accion);
+    }
+
+    async function cerrarSesion() {
+      await enviarComando('desconectar');
+      sessionId = null;
+      document.getElementById('pantallaApp').classList.add('hidden');
+      document.getElementById('pantallaLogin').classList.remove('hidden');
+    }
+
+    function cambiarTab(tab) {
+      ['tabJugar', 'tabAlta', 'tabReportes'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['tabBtnJugar', 'tabBtnAlta', 'tabBtnReportes'].forEach(id => document.getElementById(id).className = 'sec');
+      if (tab === 'jugar') { document.getElementById('tabJugar').classList.remove('hidden'); document.getElementById('tabBtnJugar').className = 'active'; }
+      if (tab === 'alta') { document.getElementById('tabAlta').classList.remove('hidden'); document.getElementById('tabBtnAlta').className = 'active'; }
+      if (tab === 'reportes') { document.getElementById('tabReportes').classList.remove('hidden'); document.getElementById('tabBtnReportes').className = 'active'; }
+    }
+
+    function val(id) { return document.getElementById(id).value.trim(); }
+  </script>
+</body>
+</html>

@@ -6,7 +6,9 @@ import java.net.Socket;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
+
 import Builder.BuilderSesion;
+import Comunicadores.ServidorWeb;
 import Controladores.Controlador;
 import Factory.ComunicadorFactory;
 import Factory.ControladorFactory;
@@ -15,20 +17,25 @@ import Parser.MensajeParser;
 import Sesiones.Sesion;
 
 public class OchurusApp {
+
+    private enum Modo { CONSOLA, SOCKETS, WEB }
+
     private final Map<String, ControladorFactory> factories;
     private final MensajeParser parser;
-    private final boolean usarSockets;
+    private final Modo modo;
     private final int puerto;
 
     private OchurusApp(Builder builder) {
         this.factories = Map.copyOf(builder.factories);
         this.parser = builder.parser;
-        this.usarSockets = builder.usarSockets;
+        this.modo = builder.modo;
         this.puerto = builder.puerto;
     }
 
     public void iniciar() {
-        if (usarSockets) {
+        if (modo == Modo.WEB) {
+            new ServidorWeb(puerto, parser, factories).iniciar();
+        } else if (modo == Modo.SOCKETS) {
             iniciarServidorSockets();
         } else {
             iniciarModoConsola();
@@ -49,35 +56,28 @@ public class OchurusApp {
     }
 
     private void iniciarServidorSockets() {
-        System.out.println("[Ochurus] Servidor escuchando en el puerto " + puerto + "...");
+        System.out.println("[Ochurus] Servidor SOCKETS escuchando en el puerto " + puerto + "...");
         try (ServerSocket server = new ServerSocket(puerto)) {
             while (true) {
                 Socket cliente = server.accept();
                 System.out.println("[Ochurus] Cliente conectado desde: " + cliente.getRemoteSocketAddress());
-
                 Comunicador comunicador = ComunicadorFactory.crearSocket(cliente);
                 Sesion sesion = new BuilderSesion()
                         .setComunicador(comunicador)
                         .setParser(parser)
                         .setFactories(factories)
                         .build();
-
                 new Thread(sesion).start();
             }
         } catch (IOException e) {
             System.err.println("[Ochurus] Error en el servidor: " + e.getMessage());
         }
     }
-    
-    
-    
-    
 
-    // ==================== BUILDER + FLUENT API ====================
     public static class Builder {
         private final Map<String, ControladorFactory> factories = new HashMap<>();
         private MensajeParser parser = new MensajeParser();
-        private boolean usarSockets = false;
+        private Modo modo = Modo.CONSOLA;
         private int puerto = 8080;
 
         public Builder agregarControlador(String recurso, Supplier<Controlador> supplier) {
@@ -86,12 +86,17 @@ public class OchurusApp {
         }
 
         public Builder usarSockets() {
-            this.usarSockets = true;
+            this.modo = Modo.SOCKETS;
             return this;
         }
 
         public Builder usarConsola() {
-            this.usarSockets = false;
+            this.modo = Modo.CONSOLA;
+            return this;
+        }
+
+        public Builder usarWeb() {
+            this.modo = Modo.WEB;
             return this;
         }
 
