@@ -61,7 +61,7 @@ public class ContenedorHistorial {
 	//ranking(int cantidad): suma el puntaje de cada jugador entre todas sus partidas, ordena de mayor a menor y devuelve los primeros N como texto;
 	public synchronized String rankingJugadores(int cantidad) {
 		if (partidas.isEmpty()) {
-			return "Todavía no hay partidas finalizadas.";
+			return "Todavia no hay partidas finalizadas.";
 		}
 		Map<String, Integer> puntajes = new HashMap<>();
 		for (Partida p : partidas) {

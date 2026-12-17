@@ -14,7 +14,7 @@ public class ContenedorPreguntas {
 
     // Crea la pregunta con el siguiente id disponible, la guarda y la devuelve
     public synchronized Pregunta agregarPregunta(String enunciado, String respuestaCorrecta, String creadaPor,
-            String[] respuestasIncorrectas, String categoria, boolean dificultad) {
+            String[] respuestasIncorrectas, String categoria ) {
         Pregunta nueva = new Pregunta(siguienteId, enunciado, respuestaCorrecta, creadaPor,
                 respuestasIncorrectas, categoria);
         preguntas.add(nueva);

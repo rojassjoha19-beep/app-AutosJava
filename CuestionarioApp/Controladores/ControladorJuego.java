@@ -36,7 +36,8 @@ public class ControladorJuego extends Controlador {
                 }
 
                 List<Pregunta> seleccion = modo.equals("examen")
-                        ? contenedor.obtenerAlAzar(5)
+                		//if (modo.equals("examen")) 
+                        ? contenedor.obtenerAlAzar(10)
                         : contenedor.obtenerUnaPorCategoria();
 
                 if (seleccion.isEmpty()) {
@@ -81,7 +82,7 @@ public class ControladorJuego extends Controlador {
                     if ("clasico".equals(modo) && !insignias.contains(preguntaActual.getCategoria())) {
                         insignias.add(preguntaActual.getCategoria());
                     }
-                    feedback = "¡Correcto!\n\n";
+                    feedback = "ï¿½Correcto!\n\n";
                 } else {
                     preguntaActual.registrarRespuesta(false);
                     feedback = "Incorrecto. La correcta era: " + preguntaActual.getRespuestaCorrecta() + "\n\n";
@@ -111,7 +112,7 @@ public class ControladorJuego extends Controlador {
                 return finalizarPartida(contexto, modo, indicePregunta, puntaje, insignias);
             }
             default:
-                return "Acción no reconocida. Opciones: iniciar, responder, terminar";
+                return "Acciï¿½n no reconocida. Opciones: iniciar, responder, terminar";
         }
     }
 

@@ -57,6 +57,7 @@ private void correrSockets() {
                         .setFactories(factories)
                         .build();
 
+                //Le pasa al hilo sesion porque esta imlmenta runable. ese hilo ejecuta sesion.run
                 new Thread(sesion).start();
             } catch (IOException e) {
                 System.out.println("Error con un cliente: " + e.getMessage());

@@ -38,7 +38,7 @@ public class ControladorPreguntas extends Controlador {
                 String creadaPor = contexto.getNombreCliente();
 
                 Pregunta creada = contenedor.agregarPregunta(
-                        enunciado, correcta, creadaPor, incorrectas, categoria, dificultad
+                        enunciado, correcta, creadaPor, incorrectas, categoria
                 );
                 return "Pregunta #" + creada.getId() + " creada por " + creadaPor;
             }
@@ -54,7 +54,7 @@ public class ControladorPreguntas extends Controlador {
                 return sb.toString();
             }
             default:
-                return "Acción no reconocida. Opciones: alta, listar";
+                return "Acciï¿½n no reconocida. Opciones: alta, listar";
         }
     }
 }
