@@ -1,6 +1,5 @@
 package Mains;
 
-import java.util.ArrayList;
 import App.OchurusApp;
 import Builder.BuilderApp;
 import Builder.BuilderServiceLocator;
@@ -27,25 +26,19 @@ public class Main {
     	ServiceLocator sl = new BuilderServiceLocator()
     			.agregar("historial",  new ContenedorHistorial())
     			.agregar("preguntas",   new ContenedorPreguntas())
-    			//agregar contenedor de reportes
     			.build();
 
     	//preguntas de prueba
     	ContenedorPreguntas preguntas = (ContenedorPreguntas) sl.obtener("preguntas");
-    	preguntas.agregarPregunta("¿Qué año es?", "2026", "Natali", new String[]{"2022", "2020", "2019"}, "historia", false);
-    	preguntas.agregarPregunta("¿Cuál es el símbolo del agua?", "H2O", "Sistema", new String[]{"CO2", "O2", "NaCl"}, "ciencia", false);
-    	preguntas.agregarPregunta("¿Cuántos jugadores tiene un equipo de fútbol?", "11", "Sistema", new String[]{"9", "10", "12"}, "deporte", false);
-    	preguntas.agregarPregunta("¿Capital de Argentina?", "Buenos Aires", "Sistema", new String[]{"Córdoba", "Rosario", "Mendoza"}, "geografia", false);
-    	preguntas.agregarPregunta("¿Quién pintó la Mona Lisa?", "Leonardo da Vinci", "Sistema", new String[]{"Picasso", "Van Gogh", "Dalí"}, "arte", false);
+    	preguntas.agregarPregunta("¿Qué año es?", "2026", "Natali", new String[]{"2022", "2020", "2019"}, "historia");
+    	preguntas.agregarPregunta("¿Cuál es el símbolo del agua?", "H2O", "Sistema", new String[]{"CO2", "O2", "NaCl"}, "ciencia");
+    	preguntas.agregarPregunta("¿Cuántos jugadores tiene un equipo de fútbol?", "11", "Sistema", new String[]{"9", "10", "12"}, "deporte");
+    	preguntas.agregarPregunta("¿Capital de Argentina?", "Buenos Aires", "Sistema", new String[]{"Córdoba", "Rosario", "Mendoza"}, "geografia");
+    	preguntas.agregarPregunta("¿Quién pintó la Mona Lisa?", "Leonardo da Vinci", "Sistema", new String[]{"Picasso", "Van Gogh", "Dalí"}, "arte");
 
-    	//.agregar("preguntas", new ContenedorPreguntas())
-		//.agregar("historial", new ContenedorHistorial())
-		// Partidas de ejemplo, para probar los reportes sin el controlador de juego
-		//registrarPartida(new Partida("Natali", "clasico", 5, 3, 30, List.of("historia", "arte")));
-		//registrarPartida(new Partida("Natali", "clasico", 5, 1, 10, List.of("historia")));
-		//registrarPartida(new Partida("Juan", "examen", 5, 4, 40, null));
-		//
-		//n, BuilderSesion crea los controladores con sus factories. La lambda les pasa el Service Locator: () -> new ControladorPreguntas(sl). En el constructor, el controlador:
+    	
+		
+		// BuilderSesion crea los controladores con sus factories. La lambda les pasa el Service Locator: () -> new ControladorPreguntas(sl). En el constructor, el controlador:
 		//
 		//		llama a super(sl);
 		//		pide el contenedor con getServiceLocator().obtener("preguntas");

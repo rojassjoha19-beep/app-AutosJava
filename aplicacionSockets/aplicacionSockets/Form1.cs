@@ -42,7 +42,6 @@ namespace aplicacionSockets
         private TextBox txtInc2;
         private TextBox txtInc3;
         private ComboBox cmbCategoria;
-        private CheckBox chkDificil;
         private TextBox txtListadoPreguntas;
 
         private TextBox txtResultadoReporte;
@@ -59,7 +58,7 @@ namespace aplicacionSockets
 
         private void ArmarInterfaz()
         {
-            this.Text = "Preguntalos · Cliente Desktop (Sockets TCP)";
+            this.Text = "Preguntados · Cliente Desktop (Sockets TCP)";
             this.Size = new Size(1000, 760);
             this.MinimumSize = new Size(880, 680);
             this.StartPosition = FormStartPosition.CenterScreen;
@@ -420,27 +419,20 @@ namespace aplicacionSockets
             cmbCategoria.Items.AddRange(new object[] { "historia", "ciencia", "deporte", "geografia", "arte" });
             cmbCategoria.SelectedIndex = 0;
 
-            chkDificil = new CheckBox
-            {
-                Text = "Difícil",
-                AutoSize = true,
-                ForeColor = colorTexto,
-                Margin = new Padding(0, 6, 18, 0)
-            };
+           
 
             Button btnAlta = CrearBoton("+ Guardar pregunta", colorVerde, Color.White);
             btnAlta.Margin = new Padding(0, 0, 10, 0);
             btnAlta.Click += async (s, e) =>
             {
                 string cmd = string.Format(
-                    "recurso=pregunta!accion=alta!enunciado={0}/correcta={1}/inc1={2}/inc2={3}/inc3={4}/categoria={5}/dificultad={6}",
+                    "recurso=pregunta!accion=alta!enunciado={0}/correcta={1}/inc1={2}/inc2={3}/inc3={4}/categoria={5}",
                     txtEnunciado.Text.Trim(),
                     txtCorrecta.Text.Trim(),
                     txtInc1.Text.Trim(),
                     txtInc2.Text.Trim(),
                     txtInc3.Text.Trim(),
-                    cmbCategoria.SelectedItem.ToString(),
-                    chkDificil.Checked.ToString().ToLower()
+                    cmbCategoria.SelectedItem.ToString()
                 );
                 await EnviarAsync(cmd);
             };
@@ -448,7 +440,7 @@ namespace aplicacionSockets
             Button btnListar = CrearBoton("Actualizar lista", colorPrimario, Color.White);
             btnListar.Click += async (s, e) => await EnviarAsync("recurso=pregunta!accion=listar");
 
-            filaAcciones.Controls.AddRange(new Control[] { cmbCategoria, chkDificil, btnAlta, btnListar });
+            filaAcciones.Controls.AddRange(new Control[] { cmbCategoria, btnAlta, btnListar });
             form.Controls.Add(filaAcciones, 1, 4);
             form.SetColumnSpan(filaAcciones, 3);
 

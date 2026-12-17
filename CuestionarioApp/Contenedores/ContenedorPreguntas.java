@@ -16,7 +16,7 @@ public class ContenedorPreguntas {
     public synchronized Pregunta agregarPregunta(String enunciado, String respuestaCorrecta, String creadaPor,
             String[] respuestasIncorrectas, String categoria, boolean dificultad) {
         Pregunta nueva = new Pregunta(siguienteId, enunciado, respuestaCorrecta, creadaPor,
-                respuestasIncorrectas, categoria, dificultad);
+                respuestasIncorrectas, categoria);
         preguntas.add(nueva);
         siguienteId++;
         return nueva;
@@ -46,7 +46,7 @@ public class ContenedorPreguntas {
             }
         }
         if (ranking.isEmpty()) {
-            return "Todavía no hay preguntas respondidas para armar ranking.";
+            return "Todavï¿½a no hay preguntas respondidas para armar ranking.";
         }
         ranking.sort((a, b) -> Double.compare(b.getPorcentajeAcierto(), a.getPorcentajeAcierto()));
         // Toma 5 o menos si no hay tantas respondidas,
@@ -73,7 +73,7 @@ public class ContenedorPreguntas {
             }
         }
         if (ranking.isEmpty()) {
-            return "Todavía no hay preguntas respondidas para armar ranking.";
+            return "Todavï¿½a no hay preguntas respondidas para armar ranking.";
         }
         ranking.sort((a, b) -> Double.compare(a.getPorcentajeAcierto(), b.getPorcentajeAcierto()));
         int limite = Math.min(5, ranking.size());
@@ -93,23 +93,23 @@ public class ContenedorPreguntas {
         List<Pregunta> seleccion = new ArrayList<>();
         Random random = new Random();
         for (String categoria : Pregunta.getCategorias()) {
-            // Junta las preguntas de esta categoría
+            // Junta las preguntas de esta categorï¿½a
             List<Pregunta> deLaCategoria = new ArrayList<>();
             for (Pregunta pregunta : preguntas) {
                 if (pregunta.getCategoria().equals(categoria)) {
                     deLaCategoria.add(pregunta);
                 }
             }
-            // Si hay alguna, elige una al azar. Si no hay, esa categoría queda sin pregunta
+            // Si hay alguna, elige una al azar. Si no hay, esa categorï¿½a queda sin pregunta
             if (!deLaCategoria.isEmpty()) {
                 seleccion.add(deLaCategoria.get(random.nextInt(deLaCategoria.size())));
             }
         }
-        Collections.shuffle(seleccion); // para que no salgan siempre en el mismo orden de categorías
+        Collections.shuffle(seleccion); // para que no salgan siempre en el mismo orden de categorï¿½as
         return seleccion;
     }
 
-    // Devuelve cantidad preguntas al azar de todas las categorías
+    // Devuelve cantidad preguntas al azar de todas las categorï¿½as
     public synchronized List<Pregunta> obtenerAlAzar(int cantidad) {
         List<Pregunta> copia = new ArrayList<>(preguntas);
         Collections.shuffle(copia);

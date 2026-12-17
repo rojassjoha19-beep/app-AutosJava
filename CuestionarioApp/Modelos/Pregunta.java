@@ -13,14 +13,13 @@ public class Pregunta {
     private String[] respuestasIncorrectas;
     private int puntaje; 
 	private int cuantasVecesSalio;
-	private boolean dificulad; //facil dificil 
 	private static List<String> CATEGORIAS = List.of("historia", "ciencia", "deporte", "geografia", "arte");
 
 	private  String categoria;
 
 
     public Pregunta(int id, String enunciado, String respuestaCorrecta, String creadaPor, String []respuestasIncorrectas
-    		,String categoria, boolean dificultad ) {
+    		,String categoria) {
     	 if(respuestasIncorrectas == null || respuestasIncorrectas.length != 3){
         	 throw new IllegalArgumentException("Se necesitan 3 respuestas incorrectas");
         }
@@ -35,7 +34,6 @@ public class Pregunta {
         this.fallos = 0;
        	this.respuestasIncorrectas= respuestasIncorrectas;      
     	this.categoria = categoria.trim().toLowerCase();
-    	this.dificulad= dificultad;
     }  
     
  // Suma un acierto o un fallo.
