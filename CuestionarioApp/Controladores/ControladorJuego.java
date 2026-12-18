@@ -14,7 +14,8 @@ import Sesiones.Contexto;
 import validador.ValidadorInt;
 
 public class ControladorJuego extends Controlador {
-
+	//bonus si se ganan las 5 insignias en modo clasico
+	private static final int BONUS_INSIGNIAS = 25;
     private final ContenedorPreguntas contenedor;
     private final ContenedorHistorial historial;
 
@@ -82,7 +83,7 @@ public class ControladorJuego extends Controlador {
                     if ("clasico".equals(modo) && !insignias.contains(preguntaActual.getCategoria())) {
                         insignias.add(preguntaActual.getCategoria());
                     }
-                    feedback = "�Correcto!\n\n";
+                    feedback = "¡Correcto!\n\n";
                 } else {
                     preguntaActual.registrarRespuesta(false);
                     feedback = "Incorrecto. La correcta era: " + preguntaActual.getRespuestaCorrecta() + "\n\n";
@@ -137,7 +138,16 @@ public class ControladorJuego extends Controlador {
     }
 
     private String finalizarPartida(Contexto contexto, String modo, int respondidas, int aciertos, List<String> insignias) {
-        Partida partida = new Partida(contexto.getNombreCliente(), modo, respondidas, aciertos, aciertos * 10, insignias);
+        
+    	//puntaje x acierto
+    	 int puntajeTotal = aciertos * 10;
+    	
+    	 String mensajeBonus = "";
+    	 	if ("clasico".equals(modo) && insignias != null && insignias.size() == 5) {
+    	        puntajeTotal += 25;
+    	        mensajeBonus = " ¡Bonus +25 por completar las 5 insignias!";
+    	    }
+    	Partida partida = new Partida(contexto.getNombreCliente(), modo, respondidas, aciertos, puntajeTotal, insignias);
         historial.registrarPartida(partida);
 
         contexto.setAtributo("modo", null);
@@ -148,6 +158,6 @@ public class ControladorJuego extends Controlador {
         contexto.setAtributo("preguntaActual", null);
         contexto.setAtributo("opciones", null);
 
-        return "Juego terminado. " + partida.toString();
+        return "Juego terminado. " + partida.toString()+ mensajeBonus;
     }
 }
