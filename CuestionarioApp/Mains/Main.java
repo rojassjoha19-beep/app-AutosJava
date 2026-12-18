@@ -30,7 +30,7 @@ public class Main {
 
     	//preguntas de prueba
     	ContenedorPreguntas preguntas = (ContenedorPreguntas) sl.obtener("preguntas");
-    	preguntas.agregarPregunta("¿Qué año es?", "2026", "Natali", new String[]{"2022", "2020", "2019"}, "historia");
+    	preguntas.agregarPregunta("¿Que anio es?", "2026", "Natali", new String[]{"2022", "2020", "2019"}, "historia");
     	preguntas.agregarPregunta("¿Cuál es el símbolo del agua?", "H2O", "Sistema", new String[]{"CO2", "O2", "NaCl"}, "ciencia");
     	preguntas.agregarPregunta("¿Cuántos jugadores tiene un equipo de fútbol?", "11", "Sistema", new String[]{"9", "10", "12"}, "deporte");
     	preguntas.agregarPregunta("¿Capital de Argentina?", "Buenos Aires", "Sistema", new String[]{"Córdoba", "Rosario", "Mendoza"}, "geografia");
@@ -42,6 +42,8 @@ public class Main {
 				.controlador("reporte", () -> new ControladorReportes(sl))
 				.setParser(new MensajeParser())
 				.usarSockets()
+				
+				//.usarConsola()
 				.setPuerto(8080)
 				.build();
 

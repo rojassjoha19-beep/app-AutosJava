@@ -34,7 +34,6 @@ public class ControladorPreguntas extends Controlador {
 
                 String categoria = ValidadorString.from(mensajee.getParametro("categoria"))
                         .validarLongitud(2, 30).obtenerValor();
-                boolean dificultad = Boolean.parseBoolean(mensajee.getParametro("dificultad"));
                 String creadaPor = contexto.getNombreCliente();
 
                 Pregunta creada = contenedor.agregarPregunta(
