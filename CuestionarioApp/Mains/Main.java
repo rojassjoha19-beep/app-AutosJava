@@ -35,7 +35,11 @@ public class Main {
     	preguntas.agregarPregunta("¿Cuántos jugadores tiene un equipo de fútbol?", "11", "Sistema", new String[]{"9", "10", "12"}, "deporte");
     	preguntas.agregarPregunta("¿Capital de Argentina?", "Buenos Aires", "Sistema", new String[]{"Córdoba", "Rosario", "Mendoza"}, "geografia");
     	preguntas.agregarPregunta("¿Quién pintó la Mona Lisa?", "Leonardo da Vinci", "Sistema", new String[]{"Picasso", "Van Gogh", "Dalí"}, "arte");
-
+    	preguntas.agregarPregunta("¿En qué año llegó Colón a América?", "1492", "Sistema", new String[]{"1510", "1453", "1500"}, "historia");
+    	preguntas.agregarPregunta("¿Cuál es el planeta más grande del sistema solar?", "Jupiter", "Sistema", new String[]{"Saturno", "Marte", "Neptuno"}, "ciencia");
+    	preguntas.agregarPregunta("¿Cuántos sets se juegan como máximo en un partido masculino de Grand Slam?", "5", "Sistema", new String[]{"3", "4", "6"}, "deporte");
+    	preguntas.agregarPregunta("¿Cuál es el río más largo de América del Sur?", "Amazonas", "Sistema", new String[]{"Paraná", "Orinoco", "Río de la Plata"}, "geografia");
+    	preguntas.agregarPregunta("¿Quién compuso la Novena Sinfonía?", "Beethoven", "Sistema", new String[]{"Mozart", "Bach", "Vivaldi"}, "arte");
 		OchurusApp app = new BuilderApp()
 				.controlador("pregunta", () -> new ControladorPreguntas(sl))
 				.controlador("juego", () -> new ControladorJuego(sl))

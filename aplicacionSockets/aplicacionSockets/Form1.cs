@@ -108,7 +108,7 @@ namespace aplicacionSockets
 
             Label lblTitulo = new Label
             {
-                Text = "PREGUNTALOS",
+                Text = "PREGUNTADOS",
                 ForeColor = Color.White,
                 Font = new Font("Segoe UI", 13.5f, FontStyle.Bold),
                 AutoSize = true,
@@ -137,7 +137,7 @@ namespace aplicacionSockets
 
             txtHost = new TextBox { Text = "127.0.0.1", Width = 115, BorderStyle = BorderStyle.FixedSingle, Margin = new Padding(4, 3, 14, 3) };
             txtPuerto = new TextBox { Text = "8080", Width = 65, BorderStyle = BorderStyle.FixedSingle, Margin = new Padding(4, 3, 14, 3) };
-            txtNombre = new TextBox { Text = "Alexis", Width = 170, BorderStyle = BorderStyle.FixedSingle, Margin = new Padding(4, 3, 16, 3) };
+            txtNombre = new TextBox { Text = "", Width = 170, BorderStyle = BorderStyle.FixedSingle, Margin = new Padding(4, 3, 16, 3) };
 
             btnConectar = CrearBoton("Conectar", colorPrimario, Color.White);
             btnConectar.Margin = new Padding(0, 0, 0, 0);
@@ -223,7 +223,7 @@ namespace aplicacionSockets
                 await EnviarAsync("recurso=juego!accion=iniciar!modo=clasico");
             };
 
-            Button btnExamen = CrearBoton("Modo Examen (5 al azar)", colorCian, Color.White);
+            Button btnExamen = CrearBoton("Modo Examen (10 al azar)", colorCian, Color.White);
             btnExamen.Margin = new Padding(0, 0, 10, 4);
             btnExamen.Click += async (s, e) =>
             {
@@ -687,6 +687,14 @@ namespace aplicacionSockets
             {
                 await EnviarAsync("desconectar");
                 CerrarConexion();
+                return;
+
+            }
+            if (string.IsNullOrWhiteSpace(txtNombre.Text))
+            {
+                MessageBox.Show("Ingresá tu nombre antes de conectar.", "Falta el nombre",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtNombre.Focus();
                 return;
             }
 

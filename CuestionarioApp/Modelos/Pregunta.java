@@ -11,8 +11,6 @@ public class Pregunta {
     private int aciertos;
     private int fallos;
     private String[] respuestasIncorrectas;
-    private int puntaje; 
-	private int cuantasVecesSalio;
 	private static List<String> CATEGORIAS = List.of("historia", "ciencia", "deporte", "geografia", "arte");
 
 	private  String categoria;

@@ -144,7 +144,7 @@ public class ControladorJuego extends Controlador {
     	
     	 String mensajeBonus = "";
     	 	if ("clasico".equals(modo) && insignias != null && insignias.size() == 5) {
-    	        puntajeTotal += 25;
+    	        puntajeTotal += BONUS_INSIGNIAS ;
     	        mensajeBonus = " ¡Bonus +25 por completar las 5 insignias!";
     	    }
     	Partida partida = new Partida(contexto.getNombreCliente(), modo, respondidas, aciertos, puntajeTotal, insignias);
