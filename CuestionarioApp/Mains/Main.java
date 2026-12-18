@@ -36,30 +36,6 @@ public class Main {
     	preguntas.agregarPregunta("¿Capital de Argentina?", "Buenos Aires", "Sistema", new String[]{"Córdoba", "Rosario", "Mendoza"}, "geografia");
     	preguntas.agregarPregunta("¿Quién pintó la Mona Lisa?", "Leonardo da Vinci", "Sistema", new String[]{"Picasso", "Van Gogh", "Dalí"}, "arte");
 
-    	
-		
-		// BuilderSesion crea los controladores con sus factories. La lambda les pasa el Service Locator: () -> new ControladorPreguntas(sl). En el constructor, el controlador:
-		//
-		//		llama a super(sl);
-		//		pide el contenedor con getServiceLocator().obtener("preguntas");
-		//		lo castea a ContenedorPreguntas y lo guarda en un atributo propio.
-		//
-		//Resumen del recorrido
-		//MainCuestionario crea ContenedorPreguntas → lo registra en el Service Locator con la clave "preguntas" → cada controlador, al crearse,
-		//lo pide con esa clave → todos trabajan sobre el mismo contenedor
-    	//builder app
-    	//builder services
-    	//builder.build; sesion.run();
-    	// ControllerLocator locator = new ControllerLocator();
-    	// AutoControlador controladorA = new AutoControlador(contenedor);
-        //locator.registrar("auto", controladorA);
-    	// Sesion sesionInicial = new BuilderSesion()
-    	//		 .setComunicador(new ComunicadorConsola())
-    	//		 .setParser(new MensajeParser())
-    	//		 .setLocator(locator)
-    	//		 .build();
-
-    	// App: por ahora solo el controlador de reportes (los de juego y preguntas se agregan despues)
 		OchurusApp app = new BuilderApp()
 				.controlador("pregunta", () -> new ControladorPreguntas(sl))
 				.controlador("juego", () -> new ControladorJuego(sl))
@@ -69,13 +45,6 @@ public class Main {
 				.setPuerto(8080)
 				.build();
 
-    	// StringBuilder sb = new StringBuilder();
-    	// sb.append("ho");
-    	// sb.append("la");
-    	// String s = sb.toString();
-    	//o con factory
-        //main -> builder app -> buildersesion, builder locator .... crear sesion factory para crear controladores .
-        //agregar pregunta con factory
     	app.run();
     }
 }

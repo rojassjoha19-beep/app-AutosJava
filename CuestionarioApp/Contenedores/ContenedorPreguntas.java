@@ -93,14 +93,14 @@ public class ContenedorPreguntas {
         List<Pregunta> seleccion = new ArrayList<>();
         Random random = new Random();
         for (String categoria : Pregunta.getCategorias()) {
-            // Junta las preguntas de esta categor�a
+            // Junta las preguntas de esta categoria
             List<Pregunta> deLaCategoria = new ArrayList<>();
             for (Pregunta pregunta : preguntas) {
                 if (pregunta.getCategoria().equals(categoria)) {
                     deLaCategoria.add(pregunta);
                 }
             }
-            // Si hay alguna, elige una al azar. Si no hay, esa categor�a queda sin pregunta
+            // Si hay alguna, elige una al azar. Si no hay, esa categoria queda sin pregunta
             if (!deLaCategoria.isEmpty()) {
                 seleccion.add(deLaCategoria.get(random.nextInt(deLaCategoria.size())));
             }
@@ -109,7 +109,7 @@ public class ContenedorPreguntas {
         return seleccion;
     }
 
-    // Devuelve cantidad preguntas al azar de todas las categor�as
+    // Devuelve cantidad preguntas al azar de todas las categorias
     public synchronized List<Pregunta> obtenerAlAzar(int cantidad) {
         List<Pregunta> copia = new ArrayList<>(preguntas);
         Collections.shuffle(copia);

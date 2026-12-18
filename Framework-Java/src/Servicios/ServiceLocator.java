@@ -8,7 +8,7 @@ public class ServiceLocator {
 	//Se inyecta en constructor de controllador- para que se obtengan servicios compartidos 
 	
 	private Map<String, Object> servicios;
-
+	
 	//recibe el que arma el builder y guarda una copia:
     public ServiceLocator(Map<String, Object> servicios) {
         this.servicios = new HashMap <>(servicios);
@@ -20,12 +20,10 @@ public class ServiceLocator {
     	
     	   Object servicio = servicios.get(nombreServicio);
     	   
-    	    //if (servicio == null) {
-    	      //  throw new RuntimeException("Servicio no registrado: " + clave);
-    	    //}
+    	    if (servicio == null) {
+    	        throw new RuntimeException("Servicio no registrado: " + nombreServicio);
+    	    }
     	    return servicio;
-    	
-      
     }
 }
 

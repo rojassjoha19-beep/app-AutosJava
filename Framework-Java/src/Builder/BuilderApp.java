@@ -52,15 +52,12 @@ public BuilderApp setPuerto(int puerto) {
 	
 	public BuilderApp controlador(String recurso,Supplier<Controlador> controladorSupplier) {
 	//	this.factory = new 	ControladorFactory(controladorSupplier);
-		
-		
 			//if (recurso == null || recurso.isBlank()) {
 				//throw new IllegalArgumentException("El recurso no puede estar vacio");
 			//}
 			//if (controladorSupplier == null) {
 				//throw new IllegalArgumentException("Falta el supplier del controlador para: " + recurso);
 			//}
-
 			String clave = recurso;
 			
 			//verifica que la clave no exista 

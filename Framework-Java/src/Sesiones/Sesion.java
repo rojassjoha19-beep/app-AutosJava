@@ -106,7 +106,7 @@ public class Sesion implements Runnable {
 		}
 	}
 
-	// Comandos que cierran la sesion (aporte de Alexis)
+	// Comandos que cierran la sesion 
 	private boolean esComandoDesconexion(String entrada) {
 		String cmd = entrada.trim().toLowerCase();
 		return cmd.equals("desconectar") || cmd.equals("salir") || cmd.equals("exit");

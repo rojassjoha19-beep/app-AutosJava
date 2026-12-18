@@ -7,6 +7,11 @@ public abstract class Controlador{
 	
 	private ServiceLocator sl;
 	
+	
+	//		llama a super(sl);
+	//		pide el contenedor con getServiceLocator().obtener("preguntas");
+	//		lo castea a ContenedorPreguntas y lo guarda en un atributo propio.
+	
 	public Controlador(ServiceLocator sl) {
 		this.sl=sl;
 	}
