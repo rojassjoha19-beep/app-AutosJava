@@ -1,8 +1,8 @@
 package App;
 import Builder.BuilderSesion;
-import Comunicadores.ComunicadorConsola;
-import Comunicadores.ComunicadorSocket;
+import Factory.ComunicadorFactory;
 import Factory.ControladorFactory;
+import Interfaces.Comunicador;
 import Parser.MensajeParser;
 import Sesiones.Sesion;
 import java.util.Map;
@@ -35,21 +35,24 @@ public class OchurusApp implements Runnable {
 
     private void correrConsola() {
         Sesion sesion = new BuilderSesion()
-                .setComunicador(new ComunicadorConsola())
+        		//antes new ComunicadorConsola()
+                .setComunicador(ComunicadorFactory.crearConsola())
                 .setParser(parser)
                 .setFactories(factories)
                 .build();
         sesion.run();
     }
 
-private void correrSockets() {
+    private void correrSockets() {
+    	
     try (ServerSocket servidor = new ServerSocket(puerto)) {
         System.out.println("Servidor escuchando en el puerto " + puerto);
 
         while (true) {
             try {
                 Socket socket = servidor.accept();
-                ComunicadorSocket comunicador = new ComunicadorSocket(socket);
+                
+                Comunicador comunicador = ComunicadorFactory.crearSocket(socket);
 
                 Sesion sesion = new BuilderSesion()
                         .setComunicador(comunicador)
